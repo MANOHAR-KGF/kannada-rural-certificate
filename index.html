@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<title>ಪ್ರಮಾಣ ಪತ್ರಗಳು</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Noto Sans Kannada", "Tunga", sans-serif;
+    background: #eef1f4;
+    margin: 0;
+    padding: 20px;
+    color: #111;
+  }
+  .toolbar {
+    max-width: 900px;
+    margin: 0 auto 16px auto;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tabs { display: flex; gap: 8px; }
+  .tab-btn {
+    padding: 10px 16px;
+    border: 1px solid #888;
+    background: #fff;
+    border-radius: 6px 6px 0 0;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .tab-btn.active { background: #2c5f8a; color: #fff; border-color: #2c5f8a; }
+  .actions { display: flex; gap: 8px; }
+  .actions button {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  #saveStatus { font-size: 12px; color: #4a7a3f; min-width: 110px; }
+  .btn-print { background: #2c5f8a; color: #fff; }
+  .btn-reset { background: #b5452b; color: #fff; }
+  .sheet {
+    max-width: 900px;
+    margin: 0 auto 40px auto;
+    background: #fff;
+    border: 1px solid #999;
+    padding: 30px 36px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.15);
+    line-height: 2.1;
+    font-size: 15px;
+  }
+  .sheet.hidden { display: none; }
+  .go-header {
+    font-size: 12.5px;
+    line-height: 1.9;
+    margin-bottom: 14px;
+    text-align: center; /* ಇಲ್ಲಿ ಸೆಂಟರ್ ಅಲೈನ್ ಮಾಡಲಾಗಿದೆ */
+  }
+  .form-title {
+    text-align: center;
+    font-weight: 700;
+    font-size: 17px;
+    margin: 14px 0 20px 0;
+  }
+  .field {
+    border: none;
+    border-bottom: 1px dotted #333;
+    background: transparent;
+    font-family: inherit;
+    font-size: inherit;
+    color: #1a1a6e;
+    padding: 0 2px;
+    outline: none;
+  }
+  .field:focus { background: #fffbe0; }
+  .w-xs { width: 60px; }
+  .w-s { width: 110px; }
+  .w-m { width: 180px; }
+  .w-l { width: 260px; }
+  .w-xl { width: 380px; }
+  .w-full { width: 96%; }
+  .line { margin-bottom: 4px; }
+  .sig-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+  }
+  .sig-block { text-align: center; width: 45%; }
+  .sig-block .field { width: 90%; margin-bottom: 4px; }
+  .footer-note {
+    margin-top: 30px;
+    font-size: 11px;
+    color: #555;
+    border-top: 1px solid #ccc;
+    padding-top: 6px;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar { display: none; }
+    .sheet { box-shadow: none; border: none; margin: 0; max-width: 100%; }
+    .sheet.hidden { display: none; }
+    .field { background: transparent !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="form1">ಕನ್ನಡ ಮಾಧ್ಯಮ ವ್ಯಾಸಂಗ ಪ್ರಮಾಣ ಪತ್ರ</button>
+    <button class="tab-btn" data-tab="form2">ಗ್ರಾಮೀಣ ಅಭ್ಯರ್ಥಿ ಪ್ರಮಾಣ ಪತ್ರ</button>
+  </div>
+  <div class="actions">
+    <span id="saveStatus"></span>
+    <button class="btn-print" onclick="window.print()">🖨️ ಪ್ರಿಂಟ್</button>
+    <button class="btn-reset" onclick="resetForm()">♻️ ರಿಸೆಟ್</button>
+  </div>
+</div>
+
+<!-- FORM 1 -->
+<div class="sheet" id="form1">
+  <div class="go-header">
+    ಸರ್ಕಾರದ ಆದೇಶ ಸಂಖ್ಯೆ : ಇಡಿ91 ಯುಆರ್‌ಸಿ 2002, ಬೆಂಗಳೂರು ದಿನಾಂಕ : 31-07-2002<br>
+    ಸರ್ಕಾರದ ಆದೇಶ ಸಂಖ್ಯೆ : ಡಿಪಿಎಆರ್‌ಸಿ/71/ಎಸ್‌ಆರ್‌ಆರ್/2001/ಬೆಂಗಳೂರು ದಿನಾಂಕ : 24-10-2002<br>
+    ಸರ್ಕಾರದ ಆದೇಶ ಸಂಖ್ಯೆ : ಸಿಡಿಸುಇ 71/ ಸೇನೇನಿ/ 2001 ದಿನಾಂಕ : 24-10-2002<br>
+    ಸರ್ಕಾರದ ಆದೇಶ ಸಂಖ್ಯೆ : ಸಿಡಿಸುಇ 97/ ಸೇನೇನಿ/ 2002 ದಿನಾಂಕ : 22-11-2002<br>
+    ಸರ್ಕಾರದ ಆದೇಶ ಸಂಖ್ಯೆ : ಸಿಡಿಸುಇ 53/ ಸೇನೇನಿ/ 2007 ದಿನಾಂಕ : 04-01-2008
+  </div>
+
+  <div class="form-title">ಕನ್ನಡ ಮಾಧ್ಯಮದಲ್ಲಿ ವ್ಯಾಸಂಗ ಮಾಡಿದ ಅಭ್ಯರ್ಥಿ ಪ್ರಮಾಣ ಪತ್ರ</div>
+
+  <div class="line">ಶ್ರೀ/ಶ್ರೀಮತಿ <input class="field w-xl" data-key="f1_name"> ರವರ ಮಗ/ಮಗಳು/</div>
+  <div class="line">ಪತಿ/ಪತ್ನಿ/ಶ್ರೀಮತಿ/ಕುಮಾರಿ <input class="field w-xl" data-key="f1_relname"></div>
+  <div class="line">ಜಿಲ್ಲೆ <input class="field w-m" data-key="f1_dist"> ತಾಲ್ಲೂಕು <input class="field w-m" data-key="f1_tq"></div>
+  <div class="line"><input class="field w-full" data-key="f1_village"> ಗ್ರಾಮದಲ್ಲಿ ವಾಸವಾಗಿರುವ ಇವರು</div>
+  <div class="line"><input class="field w-s" data-key="f1_cls_from"> ನೇ ತರಗತಿಯಿಂದ <input class="field w-s" data-key="f1_cls_to"> ನೇ ತರಗತಿಯವರೆಗೆ</div>
+  <div class="line"><input class="field w-m" data-key="f1_yr_from"> ಶೈಕ್ಷಣಿಕ ವರ್ಷದಿಂದ <input class="field w-m" data-key="f1_yr_to"> ಶೈಕ್ಷಣಿಕ ವರ್ಷದವರೆಗೆ</div>
+  <div class="line"><input class="field w-full" data-key="f1_school"> ಶಾಲೆಯಲ್ಲಿ</div>
+  <div class="line">ಕನ್ನಡ ಮಾಧ್ಯಮದಲ್ಲಿ ವ್ಯಾಸಂಗ ಮಾಡಿರುತ್ತಾರೆಂದು ಪ್ರಮಾಣೀಕರಿಸಲಾಗಿದೆ.</div>
+
+  <div class="line" style="margin-top:16px;">ದಾಖಲಾತಿ ಸಂಖ್ಯೆ : <input class="field w-l" data-key="f1_dno"></div>
+  <div class="line">ದಾಖಲಾತಿ ದಿನಾಂಕ : <input class="field w-l" data-key="f1_ddate" type="date"></div>
+  <div class="line">ಶಾಲೆ ಬಿಟ್ಟ ದಿನಾಂಕ : <input class="field w-l" data-key="f1_leftdate" type="date"></div>
+  <div class="line">ಹುಟ್ಟಿದ ದಿನಾಂಕ : <input class="field w-l" data-key="f1_dob" type="date"></div>
+  <div class="line">ಈ ಪ್ರಮಾಣ ಪತ್ರವನ್ನು ಶಾಲೆಯ ದಾಖಲೆಗಳ ಪ್ರಕಾರ ನೀಡಲಾಗಿದೆ.</div>
+
+  <div class="line" style="margin-top:16px;">ದಿನಾಂಕ : <input class="field w-m" data-key="f1_date" type="date"></div>
+  <div class="line">ಸ್ಥಳ : <input class="field w-m" data-key="f1_place"></div>
+
+  <div class="sig-row">
+    <div class="sig-block">
+      <div style="height:50px;"></div>
+      ಮುಖ್ಯೋಪಾಧ್ಯಾಯರ ಸಹಿ<br>ಮತ್ತು ಸಂಸ್ಥೆಯ ಮೊಹರು
+    </div>
+    <div class="sig-block">
+      <div style="height:50px;"></div>
+      ಕ್ಷೇತ್ರ ಶಿಕ್ಷಣಾಧಿಕಾರಿಗಳು / ಉಪನಿರ್ದೇಶಕರ ಸಹಿ<br>ಮೊಹರು ಸಹಿತ
+    </div>
+  </div>
+
+  <div class="footer-note"></div>
+</div>
+
+<!-- FORM 2 -->
+<div class="sheet hidden" id="form2">
+  <div class="go-header">
+    ಸರ್ಕಾರದ ಆದೇಶ ಸಂಖ್ಯೆ : ಸಿಡಿಸುಇ (ಡಿ.ಪಿ.ಎ.ಆರ್.) 96 ಸನೇನಿ (ಎಸ್.ಆರ್.ಆರ್.), 2005, ಬೆಂಗಳೂರು ದಿನಾಂಕ : 10-08-2005<br>
+    ಸರ್ಕಾರದ ಆದೇಶ ಸಂಖ್ಯೆ : ಸಿಡಿಸುಇ (ಡಿ.ಪಿ.ಎ.ಆರ್.) 97 ಸನೇನಿ (ಎಸ್.ಆರ್.ಆರ್.), 2002, ಬೆಂಗಳೂರು ದಿನಾಂಕ : 22-11-2002<br>
+    ಸರ್ಕಾರದ ಆದೇಶ ಸಂಖ್ಯೆ : ಸಿಡಿಸುಇ (ಡಿ.ಪಿ.ಎ.ಆರ್.) 06 ಸನೇನಿ (ಎಸ್.ಆರ್.ಆರ್.), 2001, ಬೆಂಗಳೂರು ದಿನಾಂಕ : 13-02-2001<br>
+    ಸರ್ಕಾರದ ಆದೇಶ ಸಂಖ್ಯೆ : ಸಿಡಿಸುಇ (ಡಿ.ಪಿ.ಎ.ಆರ್.) 08 ಸನೇನಿ (ಎಸ್.ಆರ್.ಆರ್.), 2001, ಬೆಂಗಳೂರು ದಿನಾಂಕ : 13-02-2001<br>
+    ಸರ್ಕಾರದ ಆದೇಶ ಸಂಖ್ಯೆ : ಸಿಡಿಸುಇ (ಡಿ.ಪಿ.ಎ.ಆರ್.) 53 ಸನೇನಿ (ಎಸ್.ಆರ್.ಆರ್.), 2007, ಬೆಂಗಳೂರು ದಿನಾಂಕ : 04-01-2008
+  </div>
+
+  <div class="form-title">ನಮೂನೆ-2<br>ಗ್ರಾಮೀಣ ಅಭ್ಯರ್ಥಿ ಪ್ರಮಾಣ ಪತ್ರ</div>
+
+  <div class="line">ಶ್ರೀ/ಶ್ರೀಮತಿ <input class="field w-xl" data-key="f2_name"> ರವರ ಮಗ/ಮಗಳು/</div>
+  <div class="line">ಪತಿ/ಪತ್ನಿ/ಶ್ರೀಮತಿ/ಕುಮಾರಿ <input class="field w-xl" data-key="f2_relname"></div>
+  <div class="line">ಜಿಲ್ಲೆ <input class="field w-m" data-key="f2_dist1"> ತಾಲ್ಲೂಕು <input class="field w-m" data-key="f2_tq1"></div>
+  <div class="line"><input class="field w-full" data-key="f2_village"> ಗ್ರಾಮದಲ್ಲಿ ವಾಸವಾಗಿರುವ ಇವರು <input class="field w-xs" data-key="f2_cls_from"> ನೇ</div>
+  <div class="line">ತರಗತಿಯಿಂದ <input class="field w-xs" data-key="f2_cls_to"> ನೇ ತರಗತಿಯವರೆಗೆ <input class="field w-m" data-key="f2_yr_from"> ಶೈಕ್ಷಣಿಕ ವರ್ಷದಿಂದ <input class="field w-m" data-key="f2_yr_to"></div>
+  <div class="line">ಶೈಕ್ಷಣಿಕ ವರ್ಷದವರೆಗೆ <input class="field w-m" data-key="f2_dist2"> ಜಿಲ್ಲೆ <input class="field w-m" data-key="f2_tq2"> ತಾಲ್ಲೂಕು</div>
+  <div class="line"><input class="field w-full" data-key="f2_school"> ಶಾಲೆಯಲ್ಲಿ</div>
+  <div class="line">ವ್ಯಾಸಂಗ ಮಾಡಿ <input class="field w-s" data-key="f2_examyear"> ನೇ ವರ್ಷ ನಡೆದ ಪರೀಕ್ಷೆಯಲ್ಲಿ ಉತ್ತೀರ್ಣರಾಗಿರುತ್ತಾರೆ. ಈ ಶಾಲೆಯು</div>
+  <div class="line">ಕರ್ನಾಟಕದ ಪೌರ ನಿಗಮಗಳು ಅಧಿನಿಯಮ 1976 ಅಥವಾ ಕರ್ನಾಟಕ ಪೌರಸಭೆಗಳ ಅಧಿನಿಯಮ, 1964ರ</div>
+  <div class="line">ಅಡಿಯಲ್ಲಿ ನಿರ್ಧಿಷ್ಟ ಪಡಿಸಿದ ಒಂದು ದೊಡ್ಡ ನಗರ ಪ್ರದೇಶ, ಸಣ್ಣ ಪ್ರದೇಶ ಅಥವಾ ಪರಿವರ್ತನೆ</div>
+  <div class="line">ಹಂತದಲ್ಲಿರುವ ಪ್ರದೇಶಗಳ ಹೊರತಾದ ಪ್ರದೇಶದಲ್ಲಿತ್ತು.</div>
+
+  <div class="line" style="margin-top:16px;">ದಾಖಲಾತಿ ಸಂಖ್ಯೆ : <input class="field w-l" data-key="f2_dno"></div>
+  <div class="line">ದಾಖಲಾತಿ ದಿನಾಂಕ : <input class="field w-l" data-key="f2_ddate" type="date"></div>
+  <div class="line">ಶಾಲೆ ಬಿಟ್ಟ ದಿನಾಂಕ : <input class="field w-l" data-key="f2_leftdate" type="date"></div>
+  <div class="line">ಹುಟ್ಟಿದ ದಿನಾಂಕ : <input class="field w-l" data-key="f2_dob" type="date"></div>
+  <div class="line">ಈ ಪ್ರಮಾಣ ಪತ್ರವನ್ನು ಶಾಲೆಯ ದಾಖಲೆಗಳ ಪ್ರಕಾರ ನೀಡಲಾಗಿದೆ.</div>
+
+  <div class="line" style="margin-top:16px;">ದಿನಾಂಕ : <input class="field w-m" data-key="f2_date" type="date"></div>
+  <div class="line">ಸ್ಥಳ : <input class="field w-m" data-key="f2_place"></div>
+
+  <div class="sig-row">
+    <div class="sig-block">
+      <div style="height:50px;"></div>
+      ಮುಖ್ಯೋಪಾಧ್ಯಾಯರ ಸಹಿ<br>ಮತ್ತು ಸಂಸ್ಥೆಯ ಮೊಹರು
+    </div>
+    <div class="sig-block">
+      <div style="height:50px;"></div>
+      ಮೇಲೆ ರುಜು/ಸಹಿ<br>ಕ್ಷೇತ್ರ ಶಿಕ್ಷಣಾಧಿಕಾರಿಗಳು<br>ಮೊಹರು ಸಹಿತ
+    </div>
+  </div>
+
+  <div class="footer-note"></div>
+</div>
+
+<script>
+const STORAGE_KEY = "kannada-certs:data";
+let saveTimer = null;
+
+// Tab switching
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".sheet").forEach(s => s.classList.add("hidden"));
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.tab).classList.remove("hidden");
+  });
+});
+
+function getAllFields() {
+  return document.querySelectorAll("[data-key]");
+}
+
+function collectData() {
+  const data = {};
+  getAllFields().forEach(el => { data[el.dataset.key] = el.value; });
+  return data;
+}
+
+async function saveData() {
+  const status = document.getElementById("saveStatus");
+  try {
+    status.textContent = "ಉಳಿಸಲಾಗುತ್ತಿದೆ...";
+    const data = collectData();
+    await window.storage.set(STORAGE_KEY, JSON.stringify(data), false);
+    status.textContent = "✔ ಸ್ವಯಂ ಉಳಿಸಲಾಗಿದೆ";
+    setTimeout(() => { status.textContent = ""; }, 2000);
+  } catch (e) {
+    status.textContent = "ಉಳಿಸುವಿಕೆ ವಿಫಲವಾಗಿದೆ";
+    console.error("Save error:", e);
+  }
+}
+
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveData, 600);
+}
+
+async function loadData() {
+  try {
+    const result = await window.storage.get(STORAGE_KEY, false);
+    if (result && result.value) {
+      const data = JSON.parse(result.value);
+      getAllFields().forEach(el => {
+        if (data[el.dataset.key] !== undefined) el.value = data[el.dataset.key];
+      });
+    }
+  } catch (e) {
+    console.log("No saved data found yet.");
+  }
+}
+
+async function resetForm() {
+  if (!confirm("ಎಲ್ಲಾ ಭರ್ತಿ ಮಾಡಿದ ಮಾಹಿತಿಯನ್ನು ಅಳಿಸಬೇಕೇ? ಈ ಕ್ರಿಯೆಯನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗುವುದಿಲ್ಲ.")) return;
+  getAllFields().forEach(el => { el.value = ""; });
+  try {
+    await window.storage.delete(STORAGE_KEY, false);
+  } catch (e) {
+    console.log("Nothing to delete or delete failed:", e);
+  }
+  document.getElementById("saveStatus").textContent = "ರಿಸೆಟ್ ಮಾಡಲಾಗಿದೆ";
+  setTimeout(() => { document.getElementById("saveStatus").textContent = ""; }, 2000);
+}
+
+getAllFields().forEach(el => {
+  el.addEventListener("input", scheduleSave);
+});
+
+loadData();
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <!-- ಇದು ಮೊಬೈಲ್‌ನಲ್ಲಿಯೂ ಡೆಸ್ಕ್‌ಟಾಪ್ ವ್ಯೂ ಬರುವುದನ್ನು ಖಚಿತಪಡಿಸುತ್ತದೆ -->
+    <meta name="viewport" content="width=1200, initial-scale=1.0">
+    <title>ನಿಮ್ಮ ಪೇಜ್ ಶೀರ್ಷಿಕೆ</title>
+</head>
+
+
+
+
+
+
+
+
+
+
+
+<style>
+@media print{
+  .no-print{
+    display:none !important;
+  }
+}
+</style>
+
+<div class="no-print" style="text-align:center;margin:15px 0;">
+  <a href="https://bilingualmediumschools.blogspot.com/2026/04/home-page.html"
+     target="_blank"
+     style="display:inline-block;
+            background:#1565c0;
+            color:#fff;
+            text-decoration:none;
+            padding:10px 18px;
+            border-radius:8px;
+            font-weight:bold;
+            font-size:16px;">
+<br> ರಚನೆ: ಮನೋಹರ್ ಆರ್‌ ಕೆ.ಜಿ.ಎಫ್<br>
+    🌐 School Resource Centre – Click Here to Visit
+  </a>
+</div>
